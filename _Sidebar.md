@@ -1,4 +1,4 @@
 - [Home](https://github.com/MadLadSquad/UntitledFlipperZero/wiki/Home)
-- Building
+- [Building](https://github.com/MadLadSquad/UntitledFlipperZero/wiki/Building)
 - UI wrapper
 - Storage wrapper
