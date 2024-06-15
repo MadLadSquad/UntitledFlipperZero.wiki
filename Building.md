@@ -1,0 +1,1 @@
+Simply add the library as a git submodule to your project with `git submodule add https://github.com/MadLadSquad/UntitledFlipperZero UFZ`. Once you run `ufbt`, an appropriate `compile_commands.json` file will be generated, which you can use to build your project.
