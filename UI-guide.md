@@ -28,7 +28,7 @@ The most important member functions are the following:
 1. `init` or the non-default constructor - Initialises the application with a list of widgets, a user pointer and a tick interval that defaults to `0`. If the tick interval is above `0` a tick handler will be added.
 1. `getWidget` - given a widget ID, returns the widget with the specified type
 1. `getUserPointer` - Returns the user pointer that was set using the `init` function
-1. `getViewDispatcher` and `getSceneManager` - Return the view dispatcher and scene manager respectively. More info [here]()
+1. `getViewDispatcher` and `getSceneManager` - Return the view dispatcher and scene manager respectively. More info [here](https://github.com/MadLadSquad/UntitledFlipperZero/wiki/UI-guide#navigating-between-scenes)
 
 ### Creating an instance of the application
 To create an instance of the application, do the following:
