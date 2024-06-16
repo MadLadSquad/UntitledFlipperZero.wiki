@@ -1,4 +1,4 @@
 - [Home](https://github.com/MadLadSquad/UntitledFlipperZero/wiki/Home)
 - [Building](https://github.com/MadLadSquad/UntitledFlipperZero/wiki/Building)
-- UI wrapper
+- [UI guide](https://github.com/MadLadSquad/UntitledFlipperZero/wiki/UI-guide)
 - [Working with files](https://github.com/MadLadSquad/UntitledFlipperZero/wiki/Working-with-files)
