@@ -69,7 +69,7 @@ As you can see, each widget is created using a constructor with an initialiser l
 1. Event - when the widget's main action is triggered
 1. Exit - when the widget is closed
 
-It also takes a list of `UFZ::View`, which defaults to an empty list. More info can be found [here]().
+It also takes a list of `UFZ::View`, which defaults to an empty list. More info can be found [here](https://github.com/MadLadSquad/UntitledFlipperZero/wiki/UI-guide#views-and-the-view-stack-system).
 
 A list of built-in widget types:
 
@@ -107,7 +107,7 @@ void popup_enter(void* context) noexcept
             .setHeader("Hello, World!", 64, 4, AlignCenter, AlignTop)
             .setIcon(-1, -1, nullptr) // Disable the optional icon
             .setText("This text describes the popup and can be longer", 4, 16, AlignLeft, AlignTop);
-    GOTO_SCENE(popup->application, LANDING_POPUP); // Open the scene with the newly created widget
+    RENDER_VIEW(popup->application, LANDING_POPUP); // Render the newly-created widget
 }
 
 bool popup_event(void* context, SceneManagerEvent event) noexcept
@@ -187,4 +187,41 @@ view.setDeferredSetupCallack([](UFZ::View& v) -> void {
 
 UFZ::Popup popup{ popup_enter, popup_event, popup_exit, { &view } };
 application.init({ &popup }, nullptr);
+```
+
+## Navigating between scenes
+The part of the application that's responsible for navigating between scenes is the `UFZ::SceneManager` class. It looks like this:
+```cpp
+class SceneManager
+{
+public:
+    void setSceneState(uint32_t id, uint32_t state) const noexcept;
+    [[nodiscard]] uint32_t getSceneState(uint32_t id) const noexcept;
+
+    [[nodiscard]] bool handleCustomEvent(uint32_t event) const noexcept;
+    [[nodiscard]] bool handleBackEvent() const noexcept;
+    void handleTickEvent() const noexcept;
+
+    void nextScene(uint32_t id) const noexcept;
+    [[nodiscard]] bool previousScene() const noexcept;
+    [[nodiscard]] bool hasPreviousScene(uint32_t id) const noexcept;
+
+    [[nodiscard]] bool searchAndSwitchToPreviousScene(uint32_t id) const noexcept;
+    bool searchAndSwitchToPreviousSceneOneOf(const uint32_t* ids, size_t idsSize) const noexcept;
+    [[nodiscard]] bool searchAndSwitchToAnotherScene(uint32_t id) const noexcept;
+};
+```
+There are 2 ways to navigate to a scene:
+
+1. By preserving the previous scenes list - Allows you to go to the last scenes using the back button
+1. By wiping the previous scenes list
+
+To go to a scene, while preserving the scenes list, use the `SceneManager::nextScene` member function like this:
+```cpp
+app->getSceneManager().nextScene(numericID);
+```
+
+To go to a scene, while wiping the scenes list, use the `SceneManager::searchAndSwitchToAnotherScene`, like this:
+```cpp
+app->getSceneManager().searchAndSwitchToAnotherScene(numericID);
 ```
