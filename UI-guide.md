@@ -225,3 +225,9 @@ To go to a scene, while wiping the scenes list, use the `SceneManager::searchAnd
 ```cpp
 app->getSceneManager().searchAndSwitchToAnotherScene(numericID);
 ```
+
+> [!CAUTION]
+> Calls to the scene manager SHOULD ONLY BE DONE IN THE EVENT CALLBACK FOR A WIDGET. To route the event from a widget's callback call(the callback function that's called when the user interacts with the widget) use the `SEND_CUSTOM_EVENT(application, SceneID)` macro.
+
+> [!TIP]
+> You can use the `NEXT_SCENE` and `FORCE_NEXT_SCENE` macros, instead of calling the `UFZ::SceneManager::nextScene` and `UFZ::SceneManager::searchAndSwitchToAnotherScene` functions respectively.
