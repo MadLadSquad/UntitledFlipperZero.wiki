@@ -15,7 +15,6 @@ public:
 
     const ViewDispatcher& getViewDispatcher() noexcept;
     const SceneManager& getSceneManager() noexcept;
-
     const Filesystem& getFilesystem() noexcept;
 
     void* getUserPointer() noexcept;
