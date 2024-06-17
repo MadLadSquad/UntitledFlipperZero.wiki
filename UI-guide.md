@@ -7,8 +7,8 @@ It looks like this:
 class Application
 {
 public:
-    explicit Application(const std::vector<UWidget*>& widgetsRef, void* userPointer, uint32_t tickPeriod = 0) noexcept;
-    void init(const std::vector<UWidget*>& widgetsRef, void* userPointer, uint32_t tickPeriod = 0) noexcept;
+    explicit Application(const std::vector<UWidget*>& widgetsRef, void* userPointer, const std::function<void(Application&)>& begin, uint32_t tickPeriod = 0) noexcept;
+    void run(const std::vector<UWidget*>& widgetsRef, void* userPointer, const std::function<void(Application&)>& begin, uint32_t tickPeriod = 0) noexcept;
 
     template<typename T>
     T* getWidget(size_t i) noexcept;
@@ -25,10 +25,14 @@ public:
 ```
 The most important member functions are the following:
 
-1. `init` or the non-default constructor - Initialises the application with a list of widgets, a user pointer and a tick interval that defaults to `0`. If the tick interval is above `0` a tick handler will be added.
+1. `run` or the non-default constructor - Initialises the application with a list of widgets, a user pointer, a begin callback function, and a tick interval that defaults to `0`. If the tick interval is above `0` a tick handler will be added.
 1. `getWidget` - given a widget ID, returns the widget with the specified type
 1. `getUserPointer` - Returns the user pointer that was set using the `init` function
 1. `getViewDispatcher` and `getSceneManager` - Return the view dispatcher and scene manager respectively. More info [here](https://github.com/MadLadSquad/UntitledFlipperZero/wiki/UI-guide#navigating-between-scenes)
+1. `destroy - Call this before returning from the entry point
+
+> [!CAUTION]
+> Always call `destroy` before returning from the entry point. The `UFZ::Application` class DOES NOT HAVE RAII!
 
 ### Creating an instance of the application
 To create an instance of the application, do the following:
@@ -41,7 +45,7 @@ Example:
 ```cpp
 UFZ::Application application{};
 ... // Create list and popup widgets here
-application.init({ &list, &popup }, nullptr);
+application.run({ &list, &popup }, nullptr);
 ```
 
 ## Creating widgets
@@ -55,11 +59,8 @@ public:
     {
     }
 
-    virtual ~UWidget() noexcept = default;
     void destroy();
-
     virtual void reset() noexcept = 0;
-    
     Application* application = nullptr;
 };
 ```
