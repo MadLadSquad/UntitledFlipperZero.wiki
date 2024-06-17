@@ -28,7 +28,7 @@ The most important member functions are the following:
 1. `getWidget` - given a widget ID, returns the widget with the specified type
 1. `getUserPointer` - Returns the user pointer that was set using the `init` function
 1. `getViewDispatcher` and `getSceneManager` - Return the view dispatcher and scene manager respectively. More info [here](https://github.com/MadLadSquad/UntitledFlipperZero/wiki/UI-guide#navigating-between-scenes)
-1. `destroy - Call this before returning from the entry point
+1. `destroy` - Call this before returning from the entry point
 
 > [!CAUTION]
 > Always call `destroy` before returning from the entry point. The `UFZ::Application` class DOES NOT HAVE RAII!
