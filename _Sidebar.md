@@ -2,3 +2,4 @@
 - [Building](https://github.com/MadLadSquad/UntitledFlipperZero/wiki/Building)
 - [UI guide](https://github.com/MadLadSquad/UntitledFlipperZero/wiki/UI-guide)
 - [Working with files](https://github.com/MadLadSquad/UntitledFlipperZero/wiki/Working-with-files)
+- [Applications using the library](https://github.com/MadLadSquad/UntitledFlipperZero/wiki/Applications-using-the-library)
