@@ -73,7 +73,7 @@ public:
 The functions are self-explanatory in what they do. For further documentation, refer to `storage_file_*` C functions [on the flipper docs](https://developer.flipper.net/flipperzero/doxygen/storage_8h.html#func-members).
 
 > [!NOTE]
-> When reading, make sure you're managing your memory correctly, as running out of memory is not an uncommon occurrance on large files.
+> When reading, make sure you're managing your memory correctly, as running out of memory is not an uncommon occurrence on large files.
 
 ## Directories
 Similar to `UFZ::File`, the `UFZ::Directory` class allows you to interact with directories. It looks like this:

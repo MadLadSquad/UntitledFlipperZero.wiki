@@ -24,7 +24,7 @@ int32_t myapp_app(void* p) {
     return 0;
 }
 ```
-This will not work in C++, however, due to name mangling. To fix it, add it to an `extern C` block, like this:
+This will not work in C++, however, due to name mangling. To fix it, add it to an `extern "C"` block, like this:
 ```cpp
 #include <furi.h>
 
@@ -46,4 +46,4 @@ int32_t myapp_app(void* p) {
 };
 #endif
 ```
-Now you have a working Flipper Zero application, written in C++.
+Now you have a working Flipper Zero application written in C++.

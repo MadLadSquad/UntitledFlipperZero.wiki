@@ -48,7 +48,7 @@ application.run({ &list, &popup }, nullptr);
 ```
 
 ## Creating widgets
-All built-in widgets depend on the `UFZ::UWidget` abstract class, which looks like this: 
+All built-in widgets depend on the `UFZ::UWidget` abstract class, which looks like this:
 ```cpp
 class UWidget
 {
@@ -63,13 +63,13 @@ public:
     Application* application = nullptr;
 };
 ```
-As you can see, each widget is created using a constructor with an initialiser list, that depends on 3 callback functions for the following events:
+As you can see, each widget is created using a constructor with an initialiser list that depends on 3 callback functions for the following events:
 
 1. Enter - when the widget is opened
 1. Event - when the widget's main action is triggered
 1. Exit - when the widget is closed
 
-It also takes a list of `UFZ::View`, which defaults to an empty list. More info can be found [here](https://github.com/MadLadSquad/UntitledFlipperZero/wiki/UI-guide#views-and-the-view-stack-system).
+It also takes a list of `UFZ::View`s, which defaults to an empty list. More info can be found [here](https://github.com/MadLadSquad/UntitledFlipperZero/wiki/UI-guide#views-and-the-view-stack-system).
 
 A list of built-in widget types:
 
@@ -90,7 +90,7 @@ A list of built-in widget types:
 More info can be found in the [UntitledFlipperZero source code](https://github.com/MadLadSquad/UntitledFlipperZero/blob/master/UI.hpp#L137) down from the specified line.
 
 ## Creating a simple "Hello, World!" popup
-To create a simple popup, create an enum of scenes, so that you can easily track the ID later, when the application becomes larger:
+To create a simple popup, create an enum of scenes so that you can easily track the ID later, when the application becomes larger:
 ```cpp
 enum Scenes
 {
@@ -163,9 +163,9 @@ public:
 Views have a number of callbacks that you can set, where you can handle different types of events.
 
 ### Adding additional views to a widget
-As said previously, every widget has a `UFZ::View` instance, however you can add additional views to the widget. This is a side effect of an unfortunate feature of the Flipper Zero GUI service design.
+As said previously, every widget has a `UFZ::View` instance; however, you can add additional views to the widget. This is a side effect of an unfortunate feature of the Flipper Zero GUI service design.
 
-When using a default widget, you cannot use custom event handlers, without overriding the default handler. To fix this issue, internally, we use a view stack, which merges all views in the stack into 1 view that can be added to the view dispatcher.
+When using a default widget, you cannot use custom event handlers without overriding the default handler. To fix this issue, internally, we use a view stack, which merges all views in the stack into 1 view that can be added to the view dispatcher.
 
 To add another `UFZ::View` to a widget, do the following:
 
@@ -216,18 +216,18 @@ There are 2 ways to navigate to a scene:
 1. By preserving the previous scenes list - Allows you to go to the last scenes using the back button
 1. By wiping the previous scenes list
 
-To go to a scene, while preserving the scenes list, use the `SceneManager::nextScene` member function like this:
+To go to a scene while preserving the scenes list, use the `SceneManager::nextScene` member function like this:
 ```cpp
 app->getSceneManager().nextScene(numericID);
 ```
 
-To go to a scene, while wiping the scenes list, use the `SceneManager::searchAndSwitchToAnotherScene`, like this:
+To go to a scene while wiping the scenes list, use `SceneManager::searchAndSwitchToAnotherScene`, like this:
 ```cpp
 app->getSceneManager().searchAndSwitchToAnotherScene(numericID);
 ```
 
 > [!CAUTION]
-> Calls to the scene manager SHOULD ONLY BE DONE IN THE EVENT CALLBACK FOR A WIDGET. To route the event from a widget's callback call(the callback function that's called when the user interacts with the widget) use the `SEND_CUSTOM_EVENT(application, SceneID)` macro.
+> Calls to the scene manager SHOULD ONLY BE DONE IN THE EVENT CALLBACK FOR A WIDGET. To route the event from a widget's callback call (the callback function that's called when the user interacts with the widget), use the `SEND_CUSTOM_EVENT(application, SceneID)` macro.
 
 > [!TIP]
 > You can use the `NEXT_SCENE` and `FORCE_NEXT_SCENE` macros, instead of calling the `UFZ::SceneManager::nextScene` and `UFZ::SceneManager::searchAndSwitchToAnotherScene` functions respectively.
