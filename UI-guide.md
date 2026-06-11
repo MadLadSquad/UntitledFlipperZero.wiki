@@ -7,17 +7,17 @@ It looks like this:
 class Application
 {
 public:
-    explicit Application(const std::vector<UWidget*>& widgetsRef, void* userPointer, const std::function<void(Application&)>& begin, uint32_t tickPeriod = 0) noexcept;
-    void run(const std::vector<UWidget*>& widgetsRef, void* userPointer, const std::function<void(Application&)>& begin, uint32_t tickPeriod = 0) noexcept;
+    explicit Application(const std::vector<UWidget*>& widgetsRef, void* userPointer, const std::function<void(Application&)>& begin = [](Application&) -> void {}, uint32_t tickPeriod = 0) noexcept;
+    void run(const std::vector<UWidget*>& widgetsRef, void* userPointer, const std::function<void(Application&)>& begin = [](Application&) -> void {}, uint32_t tickPeriod = 0) noexcept;
 
     template<typename T>
     T* getWidget(size_t i) noexcept;
 
-    const ViewDispatcher& getViewDispatcher() noexcept;
-    const SceneManager& getSceneManager() noexcept;
-    const Filesystem& getFilesystem() noexcept;
+    [[nodiscard]] const ViewDispatcher& getViewDispatcher() const noexcept;
+    [[nodiscard]] const SceneManager& getSceneManager() const noexcept;
+    [[nodiscard]] const Filesystem& getFilesystem() const noexcept;
 
-    void* getUserPointer() noexcept;
+    [[nodiscard]] void* getUserPointer() const noexcept;
 
     void destroy() noexcept;
 };
@@ -126,7 +126,7 @@ Next, in your application's entry point, create an instance of the `UFZ::Popup` 
 ```cpp
 UFZ::Application application{};
 UFZ::Popup popup{ popup_enter, popup_event, popup_exit };
-application.init({ &popup }, nullptr);
+application.run({ &popup }, nullptr);
 ```
 
 Now run the application, and you should be able to see your popup.
@@ -175,10 +175,10 @@ To add another `UFZ::View` to a widget, do the following:
 
 Example:
 ```cpp
-UFZ::Application application{}
+UFZ::Application application{};
 
 UFZ::View view{};
-view.setDeferredSetupCallack([](UFZ::View& v) -> void {
+view.setDeferredSetupCallback([](UFZ::View& v) -> void {
     view.setInputCallback([](InputEvent* event, void* context) -> bool {
         if (event->type == InputTypePress)
             FURI_LOG_I("MYAPP", "Key is pressed");
@@ -186,7 +186,7 @@ view.setDeferredSetupCallack([](UFZ::View& v) -> void {
 });
 
 UFZ::Popup popup{ popup_enter, popup_event, popup_exit, { &view } };
-application.init({ &popup }, nullptr);
+application.run({ &popup }, nullptr);
 ```
 
 ## Navigating between scenes
